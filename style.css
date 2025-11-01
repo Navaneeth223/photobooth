@@ -1,0 +1,75 @@
+/* Deluxe Cute Halloween — style.css
+   - Glowing background, realistic strip cards, responsive
+*/
+
+:root {
+  --bg-dark: #08020a;
+  --glow1: #ff9f3b;
+  --glow2: #b56bff;
+  --muted: #d7d5d9;
+  --card: rgba(255,255,255,0.03);
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; font-family: 'Nunito', system-ui, sans-serif; background: radial-gradient(circle at 5% 10%, #22092b 0%, #09020a 35%, #000 100%); color: white; -webkit-font-smoothing:antialiased; }
+
+#app { max-width: 980px; margin: 20px auto; padding: 12px; }
+
+header { text-align:center; margin-bottom: 10px; }
+header h1 { font-family: 'Creepster', cursive; font-size: 36px; color: var(--glow1); text-shadow: 0 6px 18px rgba(255,120,40,0.18); margin: 0; }
+.subtitle { color: var(--muted); margin-top:6px; font-size:14px; }
+
+/* preview area */
+.preview-area { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05)); border-radius: 12px; padding: 12px; margin-bottom: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+.camera-preview { width:100%; height:220px; border-radius: 10px; overflow:hidden; position: relative; border: 2px solid rgba(255,160,80,0.06); background: radial-gradient(circle at 20% 10%, rgba(255,120,60,0.04), transparent); }
+.camera-preview video { width:100%; height:100%; object-fit:cover; display:block; }
+
+.control-row { display:flex; gap:10px; justify-content:center; margin-top:12px; align-items:center; }
+.btn { border: none; padding: 10px 14px; border-radius: 10px; cursor:pointer; font-weight:700; background: linear-gradient(180deg, var(--glow1), #ff7a2b); color: #111; box-shadow: 0 8px 18px rgba(0,0,0,0.4); }
+.btn.primary { background: linear-gradient(180deg, var(--glow2), #c146ff); color: #111; }
+.btn.warn { background: linear-gradient(180deg,#ff6b6b,#ff3b7a); color: white; }
+.btn.subtle { background: rgba(255,255,255,0.06); color: var(--muted); }
+
+/* hint text */
+.hint { color: var(--muted); font-size: 13px; margin-top:8px; }
+
+/* strip area (realistic strip look inside a glowing background) */
+.strip-area { margin-top: 12px; display:flex; justify-content:center; }
+.strip-frame { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04)); padding: 12px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.02); display:flex; flex-direction: column; gap: 12px; align-items:center;}
+
+/* each slot */
+.slot { position: relative; width: 320px; max-width: calc(100% - 40px); height: 240px; background: #0b0b0b; border-radius: 8px; overflow:hidden; border: 6px solid #fff; box-shadow: inset 0 -14px 30px rgba(0,0,0,0.45), 0 8px 24px rgba(0,0,0,0.6); }
+.slot-label { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,0.45); padding: 4px 8px; border-radius:6px; font-size:12px; color: var(--muted); z-index:40; pointer-events:none; }
+.slot.selected { transform: scale(1.02); box-shadow: 0 18px 40px rgba(255,120,60,0.08); border-color: rgba(255,180,80,0.9); }
+
+/* canvases and sticker layer */
+.photo-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:1; display:block; object-fit:cover; }
+.sticker-layer { position:absolute; inset:0; z-index: 20; pointer-events: none; }
+
+/* sticker picker */
+.sticker-area { margin-top: 14px; text-align:center; }
+.sticker-list { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+.sticker-item { width:56px; height:56px; border-radius:8px; cursor:pointer; transition: transform .12s ease; box-shadow: 0 10px 22px rgba(0,0,0,0.45); }
+.sticker-item:hover { transform: translateY(-6px) scale(1.04); }
+
+/* placed sticker style */
+.placed-sticker { position:absolute; pointer-events:auto; user-select:none; touch-action:none; border-radius:8px; box-shadow: 0 12px 28px rgba(0,0,0,0.45); transition: transform .12s; }
+.placed-sticker.selected { outline: 2px solid rgba(255,180,80,0.95); box-shadow: 0 18px 34px rgba(255,120,60,0.12); }
+
+/* controls visible/hide */
+.sticker-controls { display:flex; gap:12px; justify-content:center; align-items:center; margin-top:12px; }
+.hidden { display:none !important; }
+
+/* ghost popup */
+.ghost-popup { position: fixed; inset: 0; display:flex; align-items:center; justify-content:center; background: rgba(0,0,0,0.96); z-index:9999; opacity:1; }
+.ghost-popup.hidden { display:none; }
+.ghost-popup img { width:100%; height:100%; object-fit:cover; }
+
+/* footer */
+footer { margin-top:16px; color: var(--muted); text-align:center; font-size:13px; }
+
+/* responsive */
+@media (min-width:920px) {
+  .slot { width: 420px; height: 320px; }
+  .photo-canvas { width:100%; height:100%; }
+}

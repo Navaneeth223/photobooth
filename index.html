@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deluxe Cute Halloween Photo Strip Booth</title>
+  <link rel="icon" href="assets/icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>🎃 Cute Halloween Strip Booth — Deluxe</h1>
+      <p class="subtitle">Take 3 photos • Decorate • Save the spooky-cute strip</p>
+    </header>
+
+    <main>
+      <!-- Live preview and controls -->
+      <section class="preview-area">
+        <div class="camera-preview">
+          <video id="video" playsinline autoplay muted></video>
+        </div>
+
+        <div class="control-row">
+          <button id="muteBtn" class="btn subtle">🔈 Mute</button>
+          <button id="captureBtn" class="btn primary">📸 Capture</button>
+          <button id="retakeBtn" class="btn" disabled>↺ Clear</button>
+          <button id="saveBtn" class="btn" disabled>💾 Save Strip</button>
+        </div>
+
+        <div class="hint"></div>
+      </section>
+
+      <!-- The 3-frame strip (each slot has a canvas + sticker layer) -->
+      <section class="strip-area">
+        <div class="strip-frame">
+          <div class="slot" data-slot="0">
+            <canvas class="photo-canvas" data-slot="0"></canvas>
+            <div class="sticker-layer" data-slot="0" id="stickers-slot-0"></div>
+            <div class="slot-label">Frame 1</div>
+          </div>
+
+          <div class="slot" data-slot="1">
+            <canvas class="photo-canvas" data-slot="1"></canvas>
+            <div class="sticker-layer" data-slot="1" id="stickers-slot-1"></div>
+            <div class="slot-label">Frame 2</div>
+          </div>
+
+          <div class="slot" data-slot="2">
+            <canvas class="photo-canvas" data-slot="2"></canvas>
+            <div class="sticker-layer" data-slot="2" id="stickers-slot-2"></div>
+            <div class="slot-label">Frame 3</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sticker picker + controls -->
+      <section class="sticker-area">
+        <h3>Stickers</h3>
+        <div class="sticker-list">
+          <img src="assets/stickers/pumpkin.png" class="sticker-item" alt="pumpkin">
+          <img src="assets/stickers/bat.png" class="sticker-item" alt="bat">
+          
+          <img src="assets/stickers/spider.png" class="sticker-item" alt="spider">
+          <img src="assets/stickers/skull.png" class="sticker-item" alt="candy">
+          <img src="assets/stickers/emoji1.png" class="sticker-item" alt="candy">
+
+        </div>
+
+        <div id="sticker-controls" class="sticker-controls hidden">
+          <label>Size</label>
+          <input id="sizeSlider" type="range" min="30" max="360" value="120">
+          <button id="deleteSticker" class="btn warn">Delete Sticker</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Ghost popup & audios -->
+    <div id="ghostPopup" class="ghost-popup hidden" aria-hidden="true">
+      <img src="assets/ghost.png" alt="ghost scare" id="ghostImg">
+    </div>
+
+    <audio id="ambientAudio" src="assets/ambient.mp3" loop preload="auto"></audio>
+    <audio id="screamAudio" src="assets/scream.mp3" preload="auto"></audio>
+
+    <footer>
+      <small>Made with 🎃 by NAVI</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
